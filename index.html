@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astra Atelier - คอลเลคชั่นดวงดาวของฉัตรดาริกา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-noir: #060608;
+      --bg-card: #0e0c10;
+      --bg-elevated: #161116;
+      --wine-deep: #4a040e;
+      --wine-primary: #880d1e;
+      --wine-glow: #b91c1c;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-muted: rgba(212, 175, 55, 0.28);
+      --text-main: #f5f2eb;
+      --text-muted: #a69f95;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-noir);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(136, 13, 30, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(74, 4, 14, 0.28) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Prompt', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Starlight subtle particles */
+    .star-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 15% 22%, rgba(243, 229, 171, 0.55) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 72% 14%, rgba(212, 175, 55, 0.45) 50%, transparent 100%),
+        radial-gradient(1px 1px at 42% 68%, rgba(243, 229, 171, 0.4) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 78%, rgba(212, 175, 55, 0.5) 50%, transparent 100%),
+        radial-gradient(1px 1px at 26% 85%, rgba(243, 229, 171, 0.35) 50%, transparent 100%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-mini {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mini span {
+      color: var(--gold-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 58px 16px 42px;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      color: var(--gold-primary);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #fff8dc 0%, #d4af37 48%, #9f7919 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .exclusive-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(74, 4, 14, 0.8), rgba(136, 13, 30, 0.6));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      box-shadow: 0 4px 20px rgba(136, 13, 30, 0.35);
+    }
+
+    /* Filter & Search Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin: 24px 0 32px;
+      padding: 16px 20px;
+      background: rgba(14, 12, 16, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, var(--wine-primary), var(--wine-deep));
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: #08070a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: var(--text-main);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    /* Grid & Cards */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 26px;
+      margin-bottom: 56px;
+    }
+
+    .web-card {
+      background: linear-gradient(180deg, var(--bg-card) 0%, #09080b 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .web-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 22px rgba(136, 13, 30, 0.22);
+    }
+
+    .card-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #130e14;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .web-card:hover .card-thumb-wrap img {
+      transform: scale(1.04);
+    }
+
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(136, 13, 30, 0.25), #0b090d);
+      color: var(--gold-muted);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      gap: 6px;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .code-tag {
+      background: rgba(6, 6, 8, 0.85);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+      backdrop-filter: blur(4px);
+    }
+
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .status-available {
+      background: rgba(20, 83, 45, 0.85);
+      border: 1px solid #4ade80;
+      color: #dcfce7;
+    }
+
+    .status-reserved {
+      background: rgba(120, 53, 15, 0.88);
+      border: 1px solid #fbbf24;
+      color: #fef3c7;
+    }
+
+    .status-adopted {
+      background: rgba(74, 4, 14, 0.9);
+      border: 1px solid #f87171;
+      color: #fee2e2;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-category {
+      font-size: 0.76rem;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 16px;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .card-specs {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      color: #d6cfc7;
+    }
+
+    .card-specs strong {
+      color: var(--gold-light);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .price-value {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .card-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 10px;
+    }
+
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--gold-muted);
+      color: var(--gold-light);
+      font-size: 0.83rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-demo:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold-primary);
+    }
+
+    .btn-demo.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .btn-adopt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--wine-primary) 0%, #5e0613 100%);
+      border: 1px solid var(--gold-primary);
+      color: #fff9e6;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+      transition: all 0.25s ease;
+    }
+
+    .btn-adopt:hover {
+      background: linear-gradient(135deg, #a31126 0%, var(--wine-primary) 100%);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-adopt:disabled {
+      background: #1e1b20;
+      border-color: #3a343d;
+      color: #78717c;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Rules & Contact Box */
+    .rules-section {
+      background: linear-gradient(145deg, rgba(16, 12, 18, 0.95), rgba(36, 5, 11, 0.45));
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 50px;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-content {
+      color: #dcd6ce;
+      font-size: 0.92rem;
+      font-weight: 300;
+      white-space: pre-line;
+      margin-top: 12px;
+      margin-bottom: 22px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-contact:hover {
+      background: var(--gold-primary);
+      color: #09080b;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 16px 40px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .admin-trigger {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      color: rgba(212, 175, 55, 0.45);
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .admin-trigger:hover {
+      color: var(--gold-primary);
+      text-decoration: underline;
+    }
+
+    /* Modal & Admin Panel */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #100d13;
+      border: 1px solid var(--gold-primary);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1.25rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: #070609;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: var(--text-main);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .card-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-section-title {
+      color: var(--gold-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 22px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+
+    .admin-item-card {
+      background: #09080c;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .admin-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.2);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-primary-gold {
+      background: linear-gradient(135deg, #d4af37, #aa8218);
+      border: none;
+      color: #09080b;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .btn-add-item {
+      width: 100%;
+      padding: 10px;
+      background: rgba(136, 13, 30, 0.25);
+      border: 1px dashed var(--gold-primary);
+      color: var(--gold-light);
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #14080c;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      z-index: 1200;
+      opacity: 0;
+      transition: all 0.3s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="star-bg"></div>
+
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-mini"><span>✦</span> ASTRA ATELIER</div>
+      <div class="topbar-actions">
+        <a id="topMainShopLink" href="#" target="_blank" class="btn-ghost">กลับหน้าร้านหลัก</a>
+        <a id="topChatLink" href="#rulesSection" class="btn-ghost">ติดต่อรับเอฟ</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">Exclusive Ready-to-Adopt Web Collection</div>
+      <h1 class="hero-title" id="siteTitle">Astra Atelier</h1>
+      <div class="hero-subtitle" id="siteSubtitle">คอลเลคชั่นดวงดาวของฉัตรดาริกา</div>
+      <p class="hero-desc" id="siteBio">
+        พื้นที่รวบรวมเว็บไซต์สำเร็จรูปพร้อมระบบหลังบ้าน คัดสรรและออกแบบอย่างประณีตเพื่อให้คุณเป็นเจ้าของได้ทันทีโดยไม่ต้องรอคิว
+      </p>
+      <div class="exclusive-pill">
+        <span>✦</span>
+        <span id="exclusiveBadgeText">ปล่อยเอฟแบบ Exclusive 1 เทมเพลต ต่อ 1 เจ้าของเท่านั้น</span>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+        <button class="filter-btn" data-filter="available">พร้อมเอฟ</button>
+        <button class="filter-btn" data-filter="reserved">ติดจอง</button>
+        <button class="filter-btn" data-filter="adopted">มีเจ้าของแล้ว</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหารหัสเว็บ หรือชื่อธีม..." />
+      </div>
+    </div>
+
+    <!-- Catalog Grid -->
+    <main class="catalog-grid" id="catalogGrid"></main>
+
+    <!-- Rules & Contact -->
+    <section class="rules-section" id="rulesSection">
+      <h2 class="section-heading"><span>✦</span> กติกาการรับเอฟ & การส่งมอบระบบ</h2>
+      <div class="rules-content" id="rulesText"></div>
+      <div class="contact-bar" id="contactBar"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>© <span id="yearNow"></span> Astra Atelier — คอลเลคชั่นดวงดาวของฉัตรดาริกา</div>
+      <button class="admin-trigger" id="openAdminBtn">จัดการระบบหลังบ้าน (Admin)</button>
+    </footer>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-box" style="max-width: 400px;">
+      <div class="modal-header">
+        <div class="modal-title">Admin Access</div>
+        <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>กรอกรหัสผ่านระบบหลังบ้าน</label>
+        <input type="password" id="adminPassInput" placeholder="รหัสผ่าน..." />
+      </div>
+      <button class="btn-primary-gold" style="width:100%;" onclick="verifyAdmin()">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+
+  <!-- Admin Editor Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">✦ จัดการข้อมูล Astra Atelier</div>
+        <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+      </div>
+
+      <div class="admin-section-title">1. ข้อมูลทั่วไปของหน้าเว็บ & ช่องทางติดต่อ</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>ชื่อเว็บหลัก (ภาษาอังกฤษ)</label>
+          <input type="text" id="editSiteTitle" />
+        </div>
+        <div class="form-group">
+          <label>ชื่อรอง / คำโปรยภาษาไทย</label>
+          <input type="text" id="editSiteSubtitle" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>คำแนะนำร้านสั้นๆ (ใต้ชื่อเว็บ)</label>
+        <textarea id="editSiteBio" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label>ข้อความป้ายจุดเด่น (แถบสีแดง-ทอง)</label>
+        <input type="text" id="editExclusiveBadge" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>ลิงก์แชตหลักสำหรับส่งเอฟ (LINE / เพจ FB)</label>
+          <input type="text" id="editChatUrl" placeholder="https://line.me/..." />
+        </div>
+        <div class="form-group">
+          <label>ลิงก์หน้าร้านหลัก (Atelier Chatdarika)</label>
+          <input type="text" id="editMainShopUrl" placeholder="https://velvetpixel.ch4ttdarikx.workers.dev" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>เปลี่ยนรหัสผ่านหลังบ้าน (หากไม่เปลี่ยนให้คงเดิมไว้)</label>
+        <input type="text" id="editAdminPass" />
+      </div>
+
+      <div class="admin-section-title">2. กติกาการรับเอฟและรายละเอียดการส่งมอบ</div>
+      <div class="form-group">
+        <label>ข้อความกติกา (เว้นบรรทัดได้ตามต้องการ)</label>
+        <textarea id="editRulesText" rows="5"></textarea>
+      </div>
+
+      <div class="admin-section-title">3. รายการเว็บปล่อยเอฟ (เพิ่ม / แก้ไข / ลบได้)</div>
+      <div id="adminItemsList"></div>
+      <button type="button" class="btn-add-item" onclick="addNewTemplateItem()">+ เพิ่มการ์ดเว็บปล่อยเอฟใหม่</button>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn-ghost" onclick="closeModal('adminModal')">ยกเลิก</button>
+        <button class="btn-primary-gold" onclick="saveAllData()">บันทึกข้อมูลขึ้น Firebase</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // ==========================================
+    // ตั้งค่า FIREBASE REALTIME DATABASE
+    // ==========================================
+    const FIREBASE_DB_URL = "https://astra-atelier-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FIREBASE_NODE = "astra_atelier_data";
+
+    // ข้อมูลเริ่มต้น (เว้นช่องรายละเอียดให้คุณแก้ผ่านหลังบ้านได้ทันที)
+    const DEFAULT_DATA = {
+      adminPassword: "astra1234",
+      siteTitle: "Astra Atelier",
+      siteSubtitle: "คอลเลคชั่นดวงดาวของฉัตรดาริกา",
+      siteBio: "พื้นที่รวบรวมเว็บไซต์สำเร็จรูปพร้อมระบบหลังบ้าน คัดสรรและออกแบบอย่างประณีตเพื่อให้คุณเป็นเจ้าของได้ทันทีโดยไม่ต้องรอคิว",
+      exclusiveBadge: "ปล่อยเอฟแบบ Exclusive 1 เทมเพลต ต่อ 1 เจ้าของเท่านั้น",
+      chatUrl: "https://line.me",
+      mainShopUrl: "https://velvetpixel.ch4ttdarikx.workers.dev",
+      rulesText: "• เว็บไซต์ทุกชิ้นในคอลเลคชั่นปล่อยเอฟแบบ 1 คนต่อ 1 เว็บ (ขายขาด ไม่ปล่อยซ้ำ)\n• สิ่งที่ได้รับ: ลิงก์เว็บไซต์พร้อมใช้งาน + รหัสผ่านระบบหลังบ้าน + คู่มือวิธีแก้ไขข้อมูล\n• [พิมพ์เงื่อนไขการโอนเงิน / การจองคิว / การรับประกันเพิ่มเติมของร้านคุณที่นี่]",
+      templates: [
+        {
+          id: "item_1",
+          code: "#AST-01",
+          category: "เว็บหน้ารวมลิงก์ / ป้ายบัญชี",
+          title: "[ใส่ชื่อธีมเว็บใบที่ 1 ที่นี่]",
+          status: "available",
+          price: "199 ฿",
+          imageUrl: "",
+          demoUrl: "",
+          description: "[เว้นไว้ใส่รายละเอียดจุดเด่นของเว็บใบนี้ เช่น โทนสี ลูกเล่นหน้าเว็บ หรือเหมาะกับร้านแนวไหน]",
+          editableSpecs: "แก้ไขข้อความ, รูปโปรไฟล์, ลิงก์ปุ่มกด และซิงก์ข้อมูลผ่านระบบหลังบ้านได้เอง"
+        },
+        {
+          id: "item_2",
+          code: "#AST-02",
+          category: "เว็บร้านค้า / แคตตาล็อกสินค้า",
+          title: "[ใส่ชื่อธีมเว็บใบที่ 2 ที่นี่]",
+          status: "available",
+          price: "259 ฿",
+          imageUrl: "",
+          demoUrl: "",
+          description: "[เว้นไว้ใส่รายละเอียดจุดเด่นของเว็บใบนี้ สามารถกดเข้าหลังบ้านเพื่อเพิ่ม-ลบ หรือเปลี่ยนข้อความได้ทันที]",
+          editableSpecs: "เพิ่ม/ลบรายการสินค้า, ปรับราคา, เปลี่ยนช่องทางติดต่อผ่านระบบหลังบ้านได้เอง"
+        }
+      ]
+    };
+
+    let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let currentFilter = "all";
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    // โหลดข้อมูลจาก Firebase
+    async function loadFromFirebase() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/${FIREBASE_NODE}.json`);
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          appData = {
+            ...DEFAULT_DATA,
+            ...data,
+            templates: Array.isArray(data.templates) ? data.templates : DEFAULT_DATA.templates
+          };
+        } else {
+          // บันทึกค่าเริ่มต้นลง Firebase อัตโนมัติในครั้งแรก
+          await saveToFirebase(appData, true);
+        }
+      } catch (err) {
+        console.error("Firebase load error:", err);
+      }
+      renderSite();
+    }
+
+    async function saveToFirebase(payload, silent = false) {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/${FIREBASE_NODE}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Save failed");
+        if (!silent) showToast("✦ บันทึกข้อมูลเรียบร้อยแล้ว");
+      } catch (err) {
+        showToast("เกิดข้อผิดพลาดในการบันทึก กรุณาลองใหม่");
+        console.error(err);
+      }
+    }
+
+    // แสดงผลหน้าเว็บไซต์
+    function renderSite() {
+      document.getElementById("siteTitle").textContent = appData.siteTitle || "Astra Atelier";
+      document.getElementById("siteSubtitle").textContent = appData.siteSubtitle || "";
+      document.getElementById("siteBio").textContent = appData.siteBio || "";
+      document.getElementById("exclusiveBadgeText").textContent = appData.exclusiveBadge || "";
+      document.getElementById("rulesText").textContent = appData.rulesText || "";
+
+      const topMainShop = document.getElementById("topMainShopLink");
+      if (appData.mainShopUrl) {
+        topMainShop.href = appData.mainShopUrl;
+        topMainShop.style.display = "inline-block";
+      } else {
+        topMainShop.style.display = "none";
+      }
+
+      const topChat = document.getElementById("topChatLink");
+      if (appData.chatUrl) {
+        topChat.href = appData.chatUrl;
+        topChat.target = "_blank";
+      }
+
+      // ปุ่มติดต่อด้านล่าง
+      const contactBar = document.getElementById("contactBar");
+      contactBar.innerHTML = "";
+      if (appData.chatUrl) {
+        contactBar.innerHTML += `<a href="${escapeHtml(appData.chatUrl)}" target="_blank" class="btn-contact">✦ ทักแชตส่งรหัสรับเอฟเว็บ</a>`;
+      }
+      if (appData.mainShopUrl) {
+        contactBar.innerHTML += `<a href="${escapeHtml(appData.mainShopUrl)}" target="_blank" class="btn-contact">✦ เยี่ยมชมหน้าร้าน Atelier Chatdarika</a>`;
+      }
+
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("catalogGrid");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = (appData.templates || []).filter(item => {
+        const matchStatus = currentFilter === "all" || item.status === currentFilter;
+        const matchText =
+          !keyword ||
+          (item.code && item.code.toLowerCase().includes(keyword)) ||
+          (item.title && item.title.toLowerCase().includes(keyword)) ||
+          (item.category && item.category.toLowerCase().includes(keyword));
+        return matchStatus && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">ไม่พบรายการเว็บไซต์ในหมวดนี้</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const statusMap = {
+          available: { label: "พร้อมเอฟ", cls: "status-available" },
+          reserved: { label: "ติดจอง", cls: "status-reserved" },
+          adopted: { label: "มีเจ้าของแล้ว", cls: "status-adopted" }
+        };
+        const st = statusMap[item.status] || statusMap.available;
+        const isAvailable = item.status === "available";
+
+        const thumbHtml = item.imageUrl
+          ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+          : `<div class="thumb-placeholder"><span>✦</span><div>ASTRA PREVIEW</div></div>`;
+
+        const demoBtnHtml = item.demoUrl
+          ? `<a href="${escapeHtml(item.demoUrl)}" target="_blank" class="btn-demo">ดูเว็บตัวอย่าง</a>`
+          : `<span class="btn-demo disabled">รออัปเดตลิงก์</span>`;
+
+        return `
+          <article class="web-card">
+            <div class="card-thumb-wrap">
+              ${thumbHtml}
+              <div class="card-badges">
+                <span class="code-tag">${escapeHtml(item.code || "#AST")}</span>
+                <span class="status-badge ${st.cls}">${st.label}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-category">${escapeHtml(item.category || "Website Template")}</div>
+              <h3 class="card-title">${escapeHtml(item.title || "Untitled Design")}</h3>
+              <p class="card-desc">${escapeHtml(item.description || "")}</p>
+              ${item.editableSpecs ? `
+                <div class="card-specs">
+                  <strong>✦ ระบบหลังบ้านที่แก้ไขได้:</strong>
+                  ${escapeHtml(item.editableSpecs)}
+                </div>
+              ` : ""}
+              <div class="card-footer">
+                <div class="price-row">
+                  <span class="price-label">ราคาขายขาด (1 สิทธิ์)</span>
+                  <span class="price-value">${escapeHtml(item.price || "-")}</span>
+                </div>
+                <div class="card-buttons">
+                  ${demoBtnHtml}
+                  <button
+                    class="btn-adopt"
+                    ${!isAvailable ? "disabled" : ""}
+                    onclick="copyAdoptMessage('${escapeAttr(item.code)}', '${escapeAttr(item.title)}', '${escapeAttr(item.price)}')"
+                  >
+                    ${isAvailable ? "✦ คัดลอกรหัสเอฟ" : st.label}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // คัดลอกข้อความส่งเอฟ
+    function copyAdoptMessage(code, title, price) {
+      const msg = `สวัสดีค่ะ สนใจรับเอฟเว็บไซต์สำเร็จรูปจาก Astra Atelier\nรหัสเว็บ: ${code}\nชื่อธีม: ${title}\nราคา: ${price}`;
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast(`คัดลอกรหัส ${code} แล้ว! กดวางส่งในแชตได้เลยค่ะ`);
+        if (appData.chatUrl && appData.chatUrl !== "https://line.me") {
+          setTimeout(() => {
+            window.open(appData.chatUrl, "_blank");
+          }, 1100);
+        }
+      }).catch(() => {
+        showToast(`รหัสเว็บ: ${code} (${price})`);
+      });
+    }
+
+    // Filter & Search Events
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderCards);
+
+    // ระบบหลังบ้าน (Admin)
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminPassInput").value = "";
+      openModal("loginModal");
+    });
+
+    function verifyAdmin() {
+      const inputPass = document.getElementById("adminPassInput").value;
+      if (inputPass === appData.adminPassword) {
+        closeModal("loginModal");
+        populateAdminForm();
+        openModal("adminModal");
+      } else {
+        showToast("รหัสผ่านไม่ถูกต้องค่ะ");
+      }
+    }
+
+    function populateAdminForm() {
+      document.getElementById("editSiteTitle").value = appData.siteTitle || "";
+      document.getElementById("editSiteSubtitle").value = appData.siteSubtitle || "";
+      document.getElementById("editSiteBio").value = appData.siteBio || "";
+      document.getElementById("editExclusiveBadge").value = appData.exclusiveBadge || "";
+      document.getElementById("editChatUrl").value = appData.chatUrl || "";
+      document.getElementById("editMainShopUrl").value = appData.mainShopUrl || "";
+      document.getElementById("editAdminPass").value = appData.adminPassword || "astra1234";
+      document.getElementById("editRulesText").value = appData.rulesText || "";
+      renderAdminItems();
+    }
+
+    function renderAdminItems() {
+      const container = document.getElementById("adminItemsList");
+      container.innerHTML = (appData.templates || []).map((item, index) => `
+        <div class="admin-item-card" data-index="${index}">
+          <div class="admin-item-head">
+            <strong style="color:var(--gold-light);">ใบที่ ${index + 1} (${escapeHtml(item.code || "ใหม่")})</strong>
+            <button type="button" class="btn-danger" onclick="removeTemplateItem(${index})">ลบใบนี้</button>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>รหัสเว็บ (Code)</label>
+              <input type="text" class="itm-code" value="${escapeHtml(item.code || "")}" placeholder="#AST-01" />
+            </div>
+            <div class="form-group">
+              <label>สถานะการเอฟ</label>
+              <select class="itm-status">
+                <option value="available" ${item.status === "available" ? "selected" : ""}>พร้อมเอฟ (Available)</option>
+                <option value="reserved" ${item.status === "reserved" ? "selected" : ""}>ติดจอง (Reserved)</option>
+                <option value="adopted" ${item.status === "adopted" ? "selected" : ""}>มีเจ้าของแล้ว (Adopted)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>ชื่อธีมเว็บไซต์</label>
+              <input type="text" class="itm-title" value="${escapeHtml(item.title || "")}" />
+            </div>
+            <div class="form-group">
+              <label>ราคาขายขาด</label>
+              <input type="text" class="itm-price" value="${escapeHtml(item.price || "")}" placeholder="199 ฿" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>หมวดหมู่เว็บ</label>
+            <input type="text" class="itm-category" value="${escapeHtml(item.category || "")}" placeholder="เช่น เว็บร้านค้า / เว็บหน้ารวมลิงก์" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>ลิงก์รูปภาพตัวอย่าง (Image URL)</label>
+              <input type="text" class="itm-image" value="${escapeHtml(item.imageUrl || "")}" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label>ลิงก์เว็บตัวอย่างจริง (Live Demo URL)</label>
+              <input type="text" class="itm-demo" value="${escapeHtml(item.demoUrl || "")}" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>รายละเอียดและจุดเด่นของเว็บ</label>
+            <textarea class="itm-desc" rows="2">${escapeHtml(item.description || "")}</textarea>
+          </div>
+          <div class="form-group">
+            <label>สิ่งที่ลูกค้าแก้ไขเองได้ในหลังบ้าน</label>
+            <input type="text" class="itm-specs" value="${escapeHtml(item.editableSpecs || "")}" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function syncTempAdminItems() {
+      const cards = document.querySelectorAll(".admin-item-card");
+      const updated = [];
+      cards.forEach((card, idx) => {
+        updated.push({
+          id: appData.templates[idx]?.id || `item_${Date.now()}_${idx}`,
+          code: card.querySelector(".itm-code").value.trim(),
+          status: card.querySelector(".itm-status").value,
+          title: card.querySelector(".itm-title").value.trim(),
+          price: card.querySelector(".itm-price").value.trim(),
+          category: card.querySelector(".itm-category").value.trim(),
+          imageUrl: card.querySelector(".itm-image").value.trim(),
+          demoUrl: card.querySelector(".itm-demo").value.trim(),
+          description: card.querySelector(".itm-desc").value.trim(),
+          editableSpecs: card.querySelector(".itm-specs").value.trim()
+        });
+      });
+      appData.templates = updated;
+    }
+
+    function addNewTemplateItem() {
+      syncTempAdminItems();
+      const nextNum = String((appData.templates?.length || 0) + 1).padStart(2, "0");
+      appData.templates.push({
+        id: `item_${Date.now()}`,
+        code: `#AST-${nextNum}`,
+        category: "เว็บไซต์สำเร็จรูป",
+        title: "",
+        status: "available",
+        price: "199 ฿",
+        imageUrl: "",
+        demoUrl: "",
+        description: "",
+        editableSpecs: "แก้ไขข้อความ รูปภาพ และลิงก์ผ่านระบบหลังบ้านได้เอง"
+      });
+      renderAdminItems();
+    }
+
+    function removeTemplateItem(index) {
+      syncTempAdminItems();
+      appData.templates.splice(index, 1);
+      renderAdminItems();
+    }
+
+    async function saveAllData() {
+      syncTempAdminItems();
+      appData.siteTitle = document.getElementById("editSiteTitle").value.trim() || "Astra Atelier";
+      appData.siteSubtitle = document.getElementById("editSiteSubtitle").value.trim();
+      appData.siteBio = document.getElementById("editSiteBio").value.trim();
+      appData.exclusiveBadge = document.getElementById("editExclusiveBadge").value.trim();
+      appData.chatUrl = document.getElementById("editChatUrl").value.trim();
+      appData.mainShopUrl = document.getElementById("editMainShopUrl").value.trim();
+      appData.adminPassword = document.getElementById("editAdminPass").value.trim() || "astra1234";
+      appData.rulesText = document.getElementById("editRulesText").value;
+
+      await saveToFirebase(appData);
+      renderSite();
+      closeModal("adminModal");
+    }
+
+    // Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) {
+      return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    // เริ่มทำงาน
+    loadFromFirebase();
+  </script>
+</body>
+</html>
